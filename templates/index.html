@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>combinAI</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>combinAI</h1>
+    <button id="key-button" class="link">Chave de acesso</button>
+  </header>
+
+  <main>
+    <p id="status" role="status" hidden></p>
+
+    <section id="tab-wardrobe">
+      <h2>Meu guarda-roupa</h2>
+      <select id="filter" aria-label="Filtrar por categoria">
+        <option value="">Todas as peças</option>
+        <option value="parte_de_cima">Partes de cima</option>
+        <option value="parte_de_baixo">Partes de baixo</option>
+        <option value="calcado">Calçados</option>
+        <option value="terceira_peca">Terceiras peças</option>
+        <option value="acessorio">Acessórios</option>
+      </select>
+      <div id="items" class="grid"></div>
+    </section>
+
+    <section id="tab-add" hidden>
+      <h2>Adicionar peça</h2>
+      <p>Fotografe uma peça por vez, de preferência em um fundo liso.</p>
+      <div class="picker" data-picker="add">
+        <label class="button secondary">Tirar foto<input type="file" accept="image/*" capture="environment"></label>
+        <label class="button secondary">Escolher da galeria<input type="file" accept="image/*"></label>
+        <img alt="Prévia da foto" hidden>
+      </div>
+      <button id="add-button" class="button" disabled>Salvar peça</button>
+      <div id="add-result" class="grid"></div>
+    </section>
+
+    <section id="tab-match" hidden>
+      <h2>Combinar look</h2>
+      <p>Fotografe a peça que você quer usar.</p>
+      <div class="picker" data-picker="match">
+        <label class="button secondary">Tirar foto<input type="file" accept="image/*" capture="environment"></label>
+        <label class="button secondary">Escolher da galeria<input type="file" accept="image/*"></label>
+        <img alt="Prévia da foto" hidden>
+      </div>
+      <label for="occasion">Ocasião</label>
+      <select id="occasion">
+        <option value="casual">Casual</option>
+        <option value="work">Trabalho</option>
+        <option value="night_out">Sair à noite</option>
+      </select>
+      <button id="match-button" class="button" disabled>Montar looks</button>
+      <div id="looks"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-tab="wardrobe" aria-current="page">Meu Guarda-Roupa</button>
+    <button data-tab="add">Adicionar Peça</button>
+    <button data-tab="match">Combinar Look</button>
+  </nav>
+
+  <dialog id="key-dialog">
+    <form method="dialog">
+      <label for="key-input">Sua APP_API_KEY</label>
+      <input id="key-input" type="password" autocomplete="off" required>
+      <button class="button" value="save">Salvar chave</button>
+      <button class="link" value="cancel" formnovalidate>Cancelar</button>
+    </form>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

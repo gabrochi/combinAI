@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+**/__pycache__
+venv
+.venv
+fotos
+scripts
+requirements-local.txt
+*.json

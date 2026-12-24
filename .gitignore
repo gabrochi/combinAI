@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.log
+# chaves de service account
+*-key.json
+credentials*.json
+# fotos pessoais
+fotos/
+.vscode/
+.idea/
+.files.zip
+.files2.zip
+.files3.zip
+.files4.zip
+.files5.zip

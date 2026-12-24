@@ -1,0 +1,3 @@
+# Somente para a máquina local (scripts/batch_upload.py).
+-r requirements.txt
+rembg[cpu]==2.0.91

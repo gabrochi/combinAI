@@ -1,0 +1,8 @@
+# Backend (Cloud Run). NÃO adicionar rembg aqui.
+Flask==3.1.3
+gunicorn==27.0.1
+Pillow==13.0.0
+google-genai==3.9.0
+google-cloud-storage==3.18.0
+google-cloud-firestore==2.34.2
+python-dotenv==1.2.4
